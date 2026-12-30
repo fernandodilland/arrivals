@@ -1,0 +1,30 @@
+[package]
+name = "arrivals"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Random arrival times for load tests and simulations, with a rate that changes: ramps, steps, peaks and whole days"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/arrivals"
+documentation = "https://docs.rs/arrivals"
+readme = "README.md"
+keywords = ["poisson", "load-testing", "simulation", "traffic", "arrival"]
+categories = ["simulation", "development-tools::testing", "mathematics"]
+exclude = [".github/", "docs/"]
+
+[dependencies]
+rand_core = "0.10"
+
+[dev-dependencies]
+goodfit = "1"
+proptest = "1"
+rand = "0.10"
+tokio = { version = "1", features = ["macros", "rt", "test-util", "time"] }
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
